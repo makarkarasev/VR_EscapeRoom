@@ -123,6 +123,12 @@ public class EscapeRoomManager : MonoBehaviour
         }
     }
 
+    // Метод для остановки таймера из 3-й комнаты (FinalHintRoom)
+    public void StopTimer()
+    {
+        gameWon = true;
+    }
+
     private Transform GetButtonTransform(string colorName)
     {
         if (colorName == "Green") return btnGreen;

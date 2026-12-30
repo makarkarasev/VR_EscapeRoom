@@ -9,6 +9,7 @@ public class FinalHintRoom : MonoBehaviour
     [Header("Финал")]
     public GameObject finalDoor;
     public TextMeshProUGUI victoryText;
+    public EscapeRoomManager room1Manager; // Ссылка на GameManager (таймер 1-й комнаты)
 
     [Header("Звуки")]
     public AudioSource audioSource;
@@ -41,6 +42,10 @@ public class FinalHintRoom : MonoBehaviour
             if (currentIndex >= correctSequence.Length)
             {
                 solved = true;
+
+                // Останавливаем общий таймер из первой комнаты
+                if (room1Manager != null)
+                    room1Manager.StopTimer();
 
                 // Звук открытия двери
                 if (audioSource != null && doorOpenSound != null)
